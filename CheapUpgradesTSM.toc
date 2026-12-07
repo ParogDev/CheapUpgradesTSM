@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: Cheap Upgrades TSM
+## Notes: Feeds TradeSkillMaster's AuctionDB prices to Cheap Upgrades as if it were a fresh auction house scan, so the upgrade list works without scanning. Unofficial bridge (/cutsm).
+## Author: ParogDev
+## Version: @project-version@
+## OptionalDeps: TradeSkillMaster, CheapUpgrades
+## SavedVariables: CheapUpgradesTSMDB
+## X-Game: forever
+## X-Website: https://github.com/ParogDev/CheapUpgradesTSM
+## X-License: MIT
+## IconTexture: Interface\Icons\INV_Misc_Coin_02
+
+Logic.lua
+Core.lua
