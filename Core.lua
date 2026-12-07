@@ -97,11 +97,13 @@ function ns.api(source)
 			return suffix and suffix[id] ~= nil or false
 		end,
 		price = function(id)
-			local ok, value, err = pcall(TSM_API.GetCustomPriceValue, source, "i:" .. id)
+			-- TSM returns (nil, "No value was returned ...") for an item it has no price for: that is "not
+			-- listed", not an error. Only a lookup that raises counts as a TSM error.
+			local ok, value = pcall(TSM_API.GetCustomPriceValue, source, "i:" .. id)
 			if not ok then
 				return nil, value
 			end
-			return value, err
+			return value
 		end,
 	}
 end

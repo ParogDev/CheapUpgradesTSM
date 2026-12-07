@@ -154,12 +154,15 @@ describe("Core", function()
 		assert.is_nil(m.ingested)
 		assert.matches("no AuctionDB data", ns.status)
 		assert.is_false(ns.last.ingested)
+		assert.equal(2, ns.last.counters.unpriced) -- TSM's "no value" message is no error
+		assert.equal(0, ns.last.counters.tsmErrors)
 	end)
 
 	it("counts a lookup TSM raised an error for", function()
 		m.tsmFails[2] = "bad item string"
 		local ns = login()
 		assert.equal(1, ns.last.counters.tsmErrors)
+		assert.equal(0, ns.last.counters.unpriced) -- item 3 is suffix gear, item 4 no gear
 		assert.same({ { l = "item:1", p = 1200 } }, m.ingested.list)
 	end)
 

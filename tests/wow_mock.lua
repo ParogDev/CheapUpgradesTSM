@@ -74,6 +74,9 @@ function M.install()
 			if M.tsmFails[id] then
 				error(M.tsmFails[id])
 			end
+			if M.prices[id] == nil then
+				return nil, "No value was returned by the custom price for the specified item."
+			end
 			return M.prices[id]
 		end,
 	}
