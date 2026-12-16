@@ -4,6 +4,26 @@ An unofficial bridge for WoW: Forever. It hands [TradeSkillMaster](https://trade
 Cheap Upgrades as if they came from a fresh auction house scan, so Cheap Upgrades' upgrade list works from TSM data
 without scanning. Neither addon is part of this one, and neither author is involved.
 
+## Requirements
+
+- WoW: Forever (Interface 16001).
+- TradeSkillMaster with its AuctionDB data synced through the TSM desktop app.
+- Cheap Upgrades.
+
+Without either one the addon loads, does nothing, and `/cutsm` names the one that is missing.
+
+## Install
+
+**WowUp.** Open Get Addons, pick Install from URL, paste `https://github.com/ParogDev/CheapUpgradesTSM` and press
+Import. WowUp takes the latest GitHub release and offers updates when a new one comes out.
+
+**By hand.** Download `CheapUpgradesTSM-vX.Y.Z-forever.zip` from
+[Releases](https://github.com/ParogDev/CheapUpgradesTSM/releases) and unzip it into
+`World of Warcraft\_forever_\Interface\AddOns\`, so the folder is `AddOns\CheapUpgradesTSM`. Don't download the green
+Code button's zip: its folder name has `-main` on the end and the game won't load it.
+
+Restart the game after a first install. A `/reload` doesn't pick up a new addon folder.
+
 ## How it works
 
 A few seconds after login it goes through the client's item IDs (`C_Item.GetItemInfoInstant`, no server queries), keeps
